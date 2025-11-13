@@ -60,7 +60,8 @@ function Signup() {
       alert('Account created successfully! Please login.');
       navigate('/login');
     } catch (err) {
-      setError(err.message || 'Registration failed. Please try again.');
+      console.error('Signup error:', err);
+      setError(err.message || err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }

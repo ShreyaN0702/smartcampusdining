@@ -20,10 +20,15 @@ const API_BASE_URL = (() => {
   return 'http://localhost:5000/api';
 })();
 
-// Toggle between mock and real API (set VITE_USE_REAL_API=false to force mocks)
-const USE_REAL_API = (typeof import.meta !== 'undefined' && import.meta.env && String(import.meta.env.VITE_USE_REAL_API) === 'false')
-  ? false
-  : true;
+// Toggle between mock and real API - Set to true to use Neon database
+const USE_REAL_API = true; // Changed to true to connect to Neon database
+
+console.log('API Configuration:', {
+  USE_REAL_API,
+  API_BASE_URL,
+  VITE_USE_REAL_API: import.meta.env.VITE_USE_REAL_API,
+  envMode: import.meta.env.MODE
+});
 
 // Create axios instance with default config
 const api = axios.create({
@@ -113,6 +118,9 @@ let MOCK_ORDERS = [
 ];
 let orderIdCounter = 4;
 
+// Mock user storage for registration/login
+let MOCK_USERS = {};
+
 // ====================
 // AUTH APIs
 // ====================
@@ -123,12 +131,18 @@ export const loginUser = async (credentials) => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         if (credentials.email && credentials.password) {
+          // Check if user exists in mock storage
+          const mockUser = MOCK_USERS[credentials.email];
+          
+          // Use registered name or default
+          const userName = mockUser ? mockUser.name : 'User';
+          
           resolve({
             user: {
               user_id: 1,
-              name: 'Demo User',
+              name: userName,
               email: credentials.email,
-              mobile_no: '9876543210',
+              mobile_no: mockUser?.mobile_no || '9876543210',
               role: credentials.email.includes('admin') ? 'admin' : 'student'
             },
             token: 'mock_jwt_token_' + Date.now()
@@ -151,17 +165,30 @@ export const registerUser = async (userData) => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         if (userData.email && userData.password && userData.name) {
+          // Store user in mock storage
+          MOCK_USERS[userData.email] = {
+            name: userData.name,
+            email: userData.email,
+            mobile_no: userData.mobile_no
+          };
+          console.log('Mock registration successful:', userData.email, 'Name:', userData.name);
           resolve({ message: 'User registered successfully' });
         } else {
-          reject({ message: 'Registration failed' });
+          console.error('Mock registration failed: missing fields');
+          reject({ message: 'Registration failed - missing required fields' });
         }
       }, 500);
     });
   }
 
   // Real API call
-  const response = await api.post('/auth/signup', userData);
-  return response.data;
+  try {
+    const response = await api.post('/auth/signup', userData);
+    return response.data;
+  } catch (error) {
+    console.error('Registration API error:', error);
+    throw error;
+  }
 };
 
 // ====================
