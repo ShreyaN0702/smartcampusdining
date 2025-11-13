@@ -222,7 +222,7 @@ export const getOutletById = async (outletId) => {
   }
 
   // Real API call
-  const response = await api.get(`/outlets/${outletId}`);
+  const response = await api.get(`/outlets/${outletId}?id=${outletId}`);
   return response.data;
 };
 
@@ -245,7 +245,7 @@ export const getOutletRevenue = async (outletName) => {
   }
 
   // Real API call
-  const response = await api.get(`/outlets/revenue/${outletName}`);
+  const response = await api.get(`/revenue/${outletName}?outletName=${encodeURIComponent(outletName)}`);
   return response.data;
 };
 
@@ -264,7 +264,7 @@ export const getMenuByOutlet = async (outletId) => {
   }
 
   // Real API call
-  const response = await api.get(`/outlets/${outletId}/menu`);
+  const response = await api.get(`/outlets/${outletId}/menu?id=${outletId}`);
   return response.data;
 };
 
@@ -364,7 +364,7 @@ export const getOrdersByUser = async (userId) => {
   }
 
   // Real API call
-  const response = await api.get(`/orders/user/${userId}`);
+  const response = await api.get(`/orders/user/${userId}?userId=${userId}`);
   return response.data;
 };
 
