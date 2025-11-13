@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { RefreshCw, Clock, CheckCircle, XCircle, Package } from 'lucide-react';
 import { getOrdersByUser } from '../services/api';
 
@@ -6,17 +7,30 @@ function MyOrders({ user }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    fetchOrders();
-  }, [user]);
+    if (user && user.user_id) {
+      setLoading(true);
+      fetchOrders();
+    } else {
+      setLoading(false);
+    }
+  }, [user, location.pathname]);
 
   const fetchOrders = async () => {
+    if (!user || !user.user_id) {
+      console.error('No user logged in');
+      setLoading(false);
+      return;
+    }
+    
     try {
       const data = await getOrdersByUser(user.user_id);
-      setOrders(data);
+      setOrders(data || []);
     } catch (error) {
       console.error('Error fetching orders:', error);
+      setOrders([]);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -141,7 +155,7 @@ function MyOrders({ user }) {
                   </div>
                   <div className="mt-4 md:mt-0 text-left md:text-right">
                     <p className="text-2xl font-bold text-campus-green">
-                      ₹{order.total_amount?.toFixed(2) || '0.00'}
+                      ₹{(Number(order.total_amount) || 0).toFixed(2)}
                     </p>
                     <p className="text-sm text-gray-600">
                       {order.payment_method} • {order.payment_status || 'Pending'}
@@ -163,7 +177,7 @@ function MyOrders({ user }) {
                             {item.quantity}x {item.name}
                           </span>
                           <span className="font-medium text-gray-800">
-                            ₹{(item.price * item.quantity).toFixed(2)}
+                            ₹{((Number(item.price) || 0) * (Number(item.quantity) || 0)).toFixed(2)}
                           </span>
                         </div>
                       )) || (
@@ -247,7 +261,7 @@ function MyOrders({ user }) {
                 <div>
                   <p className="text-sm text-blue-700 font-medium">Total Spent</p>
                   <p className="text-2xl font-bold text-blue-800">
-                    ₹{orders.reduce((sum, o) => sum + (o.total_amount || 0), 0).toFixed(2)}
+                    ₹{orders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0).toFixed(2)}
                   </p>
                 </div>
               </div>

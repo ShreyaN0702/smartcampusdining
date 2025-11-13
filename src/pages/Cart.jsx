@@ -83,12 +83,15 @@ function Cart({ user, cart, setCart }) {
 
       // Clear cart
       setCart([]);
+      localStorage.removeItem('cart');
 
       // Show success message
       alert(`Order placed successfully! Order ID: ${orderId}`);
 
-      // Redirect to orders page
-      navigate('/my-orders');
+      // Small delay before redirect to ensure order is saved
+      setTimeout(() => {
+        navigate('/my-orders');
+      }, 500);
     } catch (error) {
       console.error('Checkout error:', error);
       alert('Failed to place order. Please try again.');

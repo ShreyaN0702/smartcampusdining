@@ -76,8 +76,42 @@ const MOCK_MENU_ITEMS = {
   ]
 };
 
-let MOCK_ORDERS = [];
-let orderIdCounter = 1;
+let MOCK_ORDERS = [
+  {
+    order_id: 1,
+    user_id: 1,
+    items: [
+      { item_id: 1, quantity: 2 },
+      { item_id: 2, quantity: 1 }
+    ],
+    order_time: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    pickup_slot: '14:30 - 15:00',
+    status: 'Ready'
+  },
+  {
+    order_id: 2,
+    user_id: 1,
+    items: [
+      { item_id: 4, quantity: 1 },
+      { item_id: 5, quantity: 2 }
+    ],
+    order_time: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+    pickup_slot: '12:00 - 12:30',
+    status: 'Ready'
+  },
+  {
+    order_id: 3,
+    user_id: 1,
+    items: [
+      { item_id: 8, quantity: 1 },
+      { item_id: 9, quantity: 1 }
+    ],
+    order_time: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    pickup_slot: '16:00 - 16:30',
+    status: 'Waiting'
+  }
+];
+let orderIdCounter = 4;
 
 // ====================
 // AUTH APIs
