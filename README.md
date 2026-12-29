@@ -358,7 +358,7 @@ This project is created for educational purposes as part of a DBMS mini-project.
 
 ## 👥 Authors
 
-- **Your Name** - *Final Year Student* - DBMS Mini-Project 2025
+- **Shreya Nagpal**  
 
 ## 🙏 Acknowledgments
 
@@ -367,11 +367,6 @@ This project is created for educational purposes as part of a DBMS mini-project.
 - Lucide for beautiful icons
 - College faculty for project guidance
 
-## 📞 Support
-
-For questions or issues:
-- Create an issue in the repository
-- Email: your.email@college.edu
 
 ---
 
